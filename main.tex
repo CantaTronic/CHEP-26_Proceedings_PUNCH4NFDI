@@ -1,0 +1,134 @@
+%%%%%%%%%%%%%%%%%%%%%%% file template.tex %%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% This is a template file for Web of Conferences Journal
+%
+% Copy it to a new file with a new name and use it as the basis
+% for your article
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%% EDP Science %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{webofc}
+% option "twocolumn" for typesetting an article in two columns format (default one column)
+% \documentclass[twocolumn]{webofc}
+
+\RequirePackage{orcidlink}
+\usepackage{placeins}
+\usepackage{float}
+
+\usepackage[varg]{txfonts}   % Web of Conferences font
+\usepackage{hyperref}
+\usepackage{url}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\hypersetup{colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Put here some packages required or/and some personnal commands
+%
+%
+\begin{document}
+%
+\title{Multi-Layer Metadata Architecture for Cross-Community Metadata Management in PUNCH4NFDI}
+%
+% subtitle is optionnal
+%
+%%%\subtitle{Do you have a subtitle?\\ If so, write it here}
+
+%ORCID insertion example: 
+% \author{\firstname{FirstName} \lastname{LastName}\inst{1}\orcidlink{0000-0000-0000-0000}\fnsep\thanks{\email{your.email@example.com}}}
+
+\author{\firstname{Victoria} \lastname{Tokareva}\inst{1}\orcidlink{0000-0001-6699-830X}\fnsep\thanks{\email{victoria.tokareva@kit.edu}} \and
+    \firstname{Ivan} \lastname{Knežević}\inst{2}\orcidlink{0000-0001-7578-0169} \and
+        \firstname{Harry} \lastname{Enke}\inst{3}\orcidlink{0000-0002-2366-8316}
+}
+
+\institute{Karlsruhe Institute of Technology, 76021, Karlsruhe, Germany
+\and
+           GSI Helmholtz Centre for Heavy Ion Research, 64291, Darmstadt, Germany
+\and
+           Leibniz Institute for Astrophysics Potsdam, 14482, Potsdam, Germany
+          }
+
+\abstract{\textcolor{red}{Insert your english abstract here. It should not normally exceed 200 words - the current abstract contains 252 words!}
+
+The PUNCH4NFDI consortium (Particles, Universe, NuClei and Hadrons for German National Research Data Infrastructure) comprises astro-, astroparticle, particle and nuclear physics—communities historically employing computationally-intensive research on big data. The data life cycles are characterized by worked out data curation practices; highly diverse metadata, being embedded in custom file headers, storage hierarchies, or analysis frameworks; and a lack of explicit machine-actionable representations of data-related domain knowledge. This limits cross-community data discoverability, and reuse. Achieving these while preserving compatibility with existing community standards necessitates innovative solutions for management of digital research outputs at the PUNCH4NFDI Science Data Platform (SDP) level as well as supporting the full cycle of FAIR (Findable, Accessible, Interoperable, Reusable) metadata curation.
+
+The basic units to capture research outcomes in an interoperable and reproducible way are Digital Research Products (DRPs). By bundling digital resources with rich contextual and provenance metadata, DRPs are designed to enable reproducible and modifiable analyses across the federated PUNCH4NFDI infrastructure and support blind discovery, live analysis, and live peer review.
+
+DRP metadata constitutes the central layer of PUNCH4NFDI multi-layer metadata architecture. It builds on the core DataCite-based layer, and extends DRP terms through the layer of discipline-specific metadata. Schema alignment activities define which concepts belong to the cross-community core and how they map to provider-specific conventions. The resulting hierarchical model enables consistent metadata reuse and full traceability across the research process.
+
+We present PUNCH4NFDI SDP multi-layer metadata architecture and underlying services, covering integration of diverse use cases and outlining ongoing efforts toward FAIR data in fundamental physics.}
+%
+\maketitle
+%
+\section{Introduction}
+\label{sec-0}
+\label{intro}
+\begin{itemize}
+    \item NFDI and PUNCH4NFDI
+    \item PUNCH Communitites
+    \item Big and open data, FAIR~\cite{Wilkinson2016}
+    \item Motivation and vision
+\end{itemize}
+
+\subsection{PUNCH4NFDI Science Data Platform and Digital Research Product}
+\label{sec-2}
+
+SDP and DRP~\cite{schorner_2023_8358550} reference. 
+
+\section{Methods}
+\label{sec-1}
+\begin{itemize}
+    \item Maximal possible reuse of already used standards (semantic artifacts: metadata standards, controlled vocabularies, ontologies, taxonomies) and methods
+     \item Allows coherent treatment and integration of metadata records for different PUNCH Use Cases into the PUNCH SDP
+      \item Use-case driven approach with cross-community schema alignment
+\end{itemize}
+
+\section{Results}
+\label{sec-1}
+
+\subsection{Use cases}
+
+Previous section reference (see Sect.~\ref{sec-0}).
+
+\subsection{Metadata Model}
+
+The model is shown in Fig.~\ref{fig-1}
+\begin{figure}[h]
+% Use the relevant command for your figure-insertion program
+% to insert the figure file.
+\centering
+\includegraphics[width=0.8\linewidth,clip]{PUNCH_md_model_v3}
+\caption{Metadata framework for PUNCH4NFDI Data Portal}
+\label{fig-1}       % Give a unique label
+\end{figure}
+
+% For tables use syntax in table~\ref{tab-1}.
+% \begin{table}[H]
+% \centering
+% \caption{Table example}
+% \label{tab-1}       % Give a unique label
+% % For LaTeX tables you can use
+% \begin{tabular}{lll}
+% \hline
+% first & second & third  \\\hline
+% number & number & number \\
+% number & number & number \\
+% number & number & number \\\hline
+% \end{tabular}
+% % Or use
+% % \vspace*{5cm}  % with the correct table height
+% \end{table}
+%
+\section{Discussion}
+
+\section{Conclusion}
+
+\section{Acknowledgments}
+
+
+
+\FloatBarrier
+\bibliography{refs} % Replace "your_bib_file" with the actual name of your .bib file
+
+\end{document}
+
