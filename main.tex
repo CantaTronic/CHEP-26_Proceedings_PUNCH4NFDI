@@ -12,6 +12,7 @@
 % \documentclass[twocolumn]{webofc}
 
 \RequirePackage{orcidlink}
+\usepackage{wrapfig}
 \usepackage{placeins}
 \usepackage{float}
 
@@ -27,7 +28,7 @@
 %
 \begin{document}
 %
-\title{Multi-Layer Metadata Architecture for Cross-Community Metadata Management in PUNCH4NFDI}
+\title{A Multi-Layer Model for Cross-Community Metadata \\Harmonisation in PUNCH4NFDI}
 %
 % subtitle is optionnal
 %
@@ -48,84 +49,148 @@
            Leibniz Institute for Astrophysics Potsdam, 14482, Potsdam, Germany
           }
 
-\abstract{\textcolor{red}{Insert your english abstract here. It should not normally exceed 200 words - the current abstract contains 252 words!}
+\abstract{The PUNCH4NFDI consortium comprises the astro-, astroparticle, hadron, particle and nuclear physics communities, which have historically conducted computationally intensive research involving large datasets. Their data life cycles are characterised by well-established data curation practices, highly diverse metadata embedded in custom file headers, storage hierarchies and analysis frameworks, and a lack of explicit machine-actionable representations of data-related domain knowledge.
 
-The PUNCH4NFDI consortium (Particles, Universe, NuClei and Hadrons for German National Research Data Infrastructure) comprises astro-, astroparticle, particle and nuclear physics—communities historically employing computationally-intensive research on big data. The data life cycles are characterized by worked out data curation practices; highly diverse metadata, being embedded in custom file headers, storage hierarchies, or analysis frameworks; and a lack of explicit machine-actionable representations of data-related domain knowledge. This limits cross-community data discoverability, and reuse. Achieving these while preserving compatibility with existing community standards necessitates innovative solutions for management of digital research outputs at the PUNCH4NFDI Science Data Platform (SDP) level as well as supporting the full cycle of FAIR (Findable, Accessible, Interoperable, Reusable) metadata curation.
+To promote cross-community data discoverability and FAIR (Findable, Accessible, Interoperable and Reusable) data management within the PUNCH4NFDI Science Data Platform (SDP), the concept of a Digital Research Product (DRP) was introduced. DRPs bundle digital resources with rich contextual and provenance metadata, enabling reproducible and modifiable analyses across the federated PUNCH4NFDI infrastructure.
 
-The basic units to capture research outcomes in an interoperable and reproducible way are Digital Research Products (DRPs). By bundling digital resources with rich contextual and provenance metadata, DRPs are designed to enable reproducible and modifiable analyses across the federated PUNCH4NFDI infrastructure and support blind discovery, live analysis, and live peer review.
-
-DRP metadata constitutes the central layer of PUNCH4NFDI multi-layer metadata architecture. It builds on the core DataCite-based layer, and extends DRP terms through the layer of discipline-specific metadata. Schema alignment activities define which concepts belong to the cross-community core and how they map to provider-specific conventions. The resulting hierarchical model enables consistent metadata reuse and full traceability across the research process.
-
-We present PUNCH4NFDI SDP multi-layer metadata architecture and underlying services, covering integration of diverse use cases and outlining ongoing efforts toward FAIR data in fundamental physics.}
+In this contribution, we present a multi-layer metadata model for the PUNCH4NFDI SDP. The model combines a common core based primarily on DataCite, a central DRP layer describing research objects and their relations, and discipline-specific metadata maintained by the participating communities. We discuss the methodological principles behind this architecture, illustrate them using examples from astrophysics and experimental nuclear physics, and outline how mappings between the layers support the consistent exchange and use of metadata across SDP services.}
 %
 \maketitle
 %
-\section{Introduction}
-\label{sec-0}
+\section{PUNCH4NFDI and its Science Data Platform}
 \label{intro}
-\begin{itemize}
-    \item NFDI and PUNCH4NFDI
-    \item PUNCH Communitites
-    \item Big and open data, FAIR~\cite{Wilkinson2016}
-    \item Motivation and vision
-\end{itemize}
+PUNCH4NFDI~\cite{Punch4nfdiWebsite} (Particles, Universe, NuClei and Hadrons for German National Research Data Infrastructure) is a consortium of the German National Research Data Infrastructure (NFDI)~\cite{nfdi}. The consortium’s work is aimed at establishing and developing infrastructure and services that support researchers in a number of areas of fundamental physics, namely: astro-, astroparticle, hadron, particle and nuclear physics.
+Resources and opportunities of the system, such as federated compute and storage infrastructure, blind data discovery,  live analysis and live peer review, publication and reuse of reproducible analysis pipelines and many more, become available to researchers across the PUNCH communities through the Science Data Platform, shown in Fig.~\ref{sdp}. 
 
-\subsection{PUNCH4NFDI Science Data Platform and Digital Research Product}
-\label{sec-2}
+The platform’s essential functionality includes features for searching, accessing, creating, modifying, executing, saving and sharing digital resources, produced by researchers from PUNCH Communities. The obvious challenges associated with developing such a service are the wide variety of the digital resources presented in the system and the associated complexities of managing such research data. The latest are reflected, amongst other things, in the necessity of development specialized strategies and models for metadata management, what constitutes the main subject of this work.
 
-SDP and DRP~\cite{schorner_2023_8358550} reference. 
-
-\section{Methods}
-\label{sec-1}
-\begin{itemize}
-    \item Maximal possible reuse of already used standards (semantic artifacts: metadata standards, controlled vocabularies, ontologies, taxonomies) and methods
-     \item Allows coherent treatment and integration of metadata records for different PUNCH Use Cases into the PUNCH SDP
-      \item Use-case driven approach with cross-community schema alignment
-\end{itemize}
-
-\section{Results}
-\label{sec-1}
-
-\subsection{Use cases}
-
-Previous section reference (see Sect.~\ref{sec-0}).
-
-\subsection{Metadata Model}
-
-The model is shown in Fig.~\ref{fig-1}
 \begin{figure}[h]
 % Use the relevant command for your figure-insertion program
 % to insert the figure file.
 \centering
-\includegraphics[width=0.8\linewidth,clip]{PUNCH_md_model_v3}
-\caption{Metadata framework for PUNCH4NFDI Data Portal}
-\label{fig-1}       % Give a unique label
+\includegraphics[width=0.8\linewidth,clip]{pics/SDP_w_DRP_new1.png}
+\caption{PUNCH Science Data Platform concept. Through the portal, users can discover, access, modify, execute, create and store Digital Research Products (DRPs). DRPs combine digital resources with the metadata required for their discovery, interpretation and use within the platform.}
+\label{sdp}       % Give a unique label
 \end{figure}
+% \subsection{PUNCH4NFDI Digital Research Product}
+% \label{sec-2}
+In order to encapsulate digital resources representation in the system, the concept of Digital Research Product (DRP, see Fig.~\ref{sdp}) was introduced~\cite{schorner_2023_8358550}.  In its broadest sense, it's an object (dataset, analysis pipeline, code, research publication), bundled and distributed within the SDP together with the set of necessary descriptional, administrative and provenance metadata. 
+The metadata describing these products must provide the information needed by SDP components, while preserving access to the richer discipline-specific context maintained by the participating communities. Identifying a minimal yet sufficient set of metadata attributes that meets these requirements is the central challenge addressed in this work. The following section presents the methodological approach adopted for this purpose.
 
-% For tables use syntax in table~\ref{tab-1}.
-% \begin{table}[H]
-% \centering
-% \caption{Table example}
-% \label{tab-1}       % Give a unique label
-% % For LaTeX tables you can use
-% \begin{tabular}{lll}
-% \hline
-% first & second & third  \\\hline
-% number & number & number \\
-% number & number & number \\
-% number & number & number \\\hline
-% \end{tabular}
-% % Or use
-% % \vspace*{5cm}  % with the correct table height
-% \end{table}
-%
+\section{Methodological approach}
+\label{methods}
+
+The PUNCH communities use a wide variety of data management approaches and models. These were developed independently and have historically been used by international scientific collaborations (see below). Consequently, standardising data management across the consortium was considered impractical. Instead, the work focused on investigating and maximising the reuse of community-developed semantic artifacts, including metadata standards, controlled vocabularies, taxonomies, protocols and persistent identifiers.
+
+A direct consequence of this was the decision to adopt use-case-driven development, which allows for the adaptive improvement of resource management quality as data providers are integrated, and the gradual expansion of the continuum of resources abstracted in the form of a DRP. Several such use cases are considered in the Section~\ref{UC}.
+
+Another decision, which followed from the semantic heterogeneity of the research data, was to harmonise discipline-specific standards through a hierarchical metadata schema (see Section~\ref{md-model-sdp}). Here a middle-out approach, combining top-down and bottom-up strategies was used. A minimal common core was defined on the basis of established standards, while its extensions were derived from the requirements and existing practices of the communities involved.
+
+% \subsection{Cross-community metadata alignment}
+% The PUNCH4NFDI metadata model was developed from the existing use cases, rather than from a new schema  defined in advance. We first looked at the metadata model already used by the different data providers, together with their catalogues, identifiers, serialization formats and available interfaces.
+
+% This made it possible to separate metadata that is useful across several PUNCH communities from information that only has a clear meaning within a particular discipline or experiment. Where possible, common concepts are mapped to existing standards already used by communities. More specific information stays in the corresponding community schema 
+
+% The mappings between these levels are part of the model. They describe which provider-specific elements can be represented at the DRP or common metadata level, and which should remain in the original schema. The intention is not to make all community schemas equivalent. Instead, the common part should be large enough to support discovery and linking across PUNCH4NFDI without removing the metadata needed inside the individual discipline.
+
+
+% \section{Results}
+% \label{sec-1}
+
+\section{Use-case analysis: Identifying the opposite sides of the metadata continuum}
+\label{UC}
+
+A number of preliminary studies have been undertaken to examine the research data management landscape within the PUNCH Communities. For example, the study~\cite{Enke2022} examined open data practices across the PUNCH communities, including astrophysics (IVOA~\cite{ivoa}, LOFAR~\cite{lofar}, MeerKAT~\cite{meerkat}), particle (such as CERN Open Data~\cite{cernopendata}, HEPData~\cite{hepdata}), hadron( ILDG~\cite{ildg}), high-energy astroparticle (Fermi~\cite{fermi}, CTA~\cite{cta}, KASCADE~\cite{Haungs2018}) and small nuclear physics communities as the use cases with a focus on access policies, data processing levels, archive infrastructure, curation and provenance, and interoperability.
+
+The work~\cite{tokareva_2026_semart_phys} examined the range of discipline-specific semantic artifacts (metadata schemata, controlled vocabularies, identifiers, protocols, etc.) for a number of data providers, including such use cases as Virtual Observatory Registers, ILDG catalogs, NAPMIX~\cite{napmix_oscars} and KCDC~\cite{Haungs2018}. The analysis identified a common interoperability stack, which comprises general-purpose identifiers (DOI~\cite{doi}, ORCID~\cite{orcid}, ROR~\cite{ror} and structured dataset identifiers based on naming conventions), standards (Dublin Core~\cite{dublincore}, DataCite~\cite{DOI-DataCite}), exchange protocols (OAI-PMH~\cite{OAI-PMH} and custom REST APIs) and serialization formats (XML and JSON). Thus, the definition of a `lightweight metadata core` containing general descriptive metadata proved to be a key fundamental component for the harmonisation of metadata within the SDP framework (see. Section~\ref{md-model-sdp}). 
+
+At the other end of the metadata continuum~\cite{treloar2007data}, objects with richer discipline-specific metadata are presented. The use cases discussed in this section illustrate the discipline-specific metadata layer introduced in Section~\ref{md-model-sdp}.
+
+\subsection{Metadata in Astrophysics}
+\label{astro}
+
+The first digital metadata standard definitions were done for the FITS header\cite{FITS_data} adopted by the International Astronomical Union (IAU) in 1982. Many extensions to this standards were created and partially adopted, but with the many archives and repositories across the world, and the push to integrate data from many wavelength observations, extended metadata and services were required to provide a basic level of interoperability. This lead to formation of the IVOA (International Virtual Obseratory Alliance). IVOA created a framework for publishing data adhering to standardized calibration and keywords, access protocols and output data formats\cite{IVOA_Standards} building on W3C and other frameworks. The IVOA focused on the standardizing of services delivering the data from archives already using metadata partially harking back to pre-digital conventions. The registry of the IVOA archives and the archive sites define IVOID (RFC 3986-compliant URIs with a scheme of ivo ) for the access to an archive, and a dataset identifier (DID), lately with a push to require a PubDID. Reference resolution for a dataset is a rather involved process (see \cite{IVOA_identifiers}). Most data archives serve metadata adhering to the OAI-PMH protocol\cite{OAI-PMH}. Recently, use of DOI\cite{DOI-DataCite} by astronomical archives is adopted to extend findability. 
+
+The IVOA services were mostly built on the public availability of archives. The IVOA standards and protocols for metadata and the data standardisation are adhered to in recent years by most of the archives of big observation facilities. Thus accessibility and some other aspects of interoperability are given, while the data archives themselves are the backbone of a stable, consistent data quality, i.e. reproducibility of work building on archival data. This is assisted by the inclusion of the SQL/ADQL database query in the metadata to retrieve the exact same subset from a huge data table. Thus, many aspects of FAIR data are realised.    
+
+\subsection{Example from experimental nuclear physics}
+\label{nuclear}
+NAPMIX (Nuclear, Astro, and Particle Metadata Integration for eXperiments) is an OSCARS-funded project developing a metadata framework for nuclear, astro, and particle physics \cite{napmix_oscars}. It builds on the NPPilot metadata model \cite{Knezevic2025}. In NAPMIX, a \textit{Project} is the main contextual entity used to organise the metadata of an experimental or research activity. It links datasets to their scientific and technical context, including reactions, projectiles, targets, infrastructure, researchers, software and publications. The NAPMIX model also describes the relations between these entities rather than treating datasets, software, infrastructure and publications as independent catalogue records.
+
+NAPMIX is one example of a discipline-specific model that can be connected to the PUNCH metadata architecture. Metadata in experimental nuclear physics usually goes beyond a generic description of a dataset. Information about the
+reaction, beam, target, experimental infrastructure or detector setup may be
+needed to understand how a dataset was produced and how it can be reused.
+
+Some NAPMIX concepts have direct counterparts in the DRP model. A NAPMIX dataset can, for example, be represented as a dataset DRP and linked to the corresponding project, software or publication. More specific concepts, such as reaction or accelerator-related metadata, remain in the discipline-specific layer unless they are required at the SDP level. The PUNCH representation can therefore remain relatively compact, while the
+more detailed NAPMIX metadata is still available when the {experimental} context
+is needed.
+\begin{wrapfigure}{r}{0.38\textwidth}
+\vspace{-10pt}
+  \centering
+  \includegraphics[width=\linewidth]{pics/MD_layers_DRP-2.pdf}
+  \vspace{-10pt}
+  \caption{Internal composition of the DRP metadata layer. The metadata core contains the attributes shared by all resources; DRP-general metadata supports functions common to all DRP types; and DRP-type-specific metadata provides additional attributes required for particular resource types.}
+  \label{DRP-md}
+  \vspace{-40pt}
+\end{wrapfigure}
+
+\section{From continuum to \\hierarchical model}
+\label{md-model-sdp}
+
+A pragmatic middle ground between the opposing contexts of generic and discipline-specific metadata standards has emerged in the form of a metadata set defined by the type of digital resource and the necessary administrative data, enabling the DRP to function within the framework of the SDP components being rolled out. Specifically: a trial publication of selected metadata records in a test format for the PUNCH Research Product Registry (RPR) services under development~\cite {tokareva_2025} and DRPHub~\cite{DRPHub} required~\cite{tokareva_2025} the creation of cross-links and the identification of the technical metadata necessary for the SDP to function, which made it possible to identify the set of metadata illustrated in Fig.~\ref{DRP-md}. 
+
+The resulting hierarchical  metadata model is shown in Fig.~\ref{md-model-full}.
+
+\begin{figure}[!t]
+% Use the relevant command for your figure-insertion program
+% to insert the figure file.
+\centering
+\includegraphics[width=0.8\linewidth,clip]{pics/PUNCH_md_model_v4-cor.pdf}
+\caption{Three-layer metadata model for the PUNCH4NFDI SDP. The common core supports cross-community discovery, the DRP layer represents different types of research objects and their relations, and the community layer retains discipline-specific metadata. Mappings and transformations connect the three layers.}
+\label{md-model-full}       % Give a unique label
+\end{figure}
+\FloatBarrier
+
+The first layer contains metadata that can be used across the PUNCH communities. It is based mainly on concepts already present in DataCite and other generic metadata standards. This includes information such as identifiers, titles, creators, descriptions, resource types and relations to other research objects. These elements can be indexed in a common way and used for discovery in the Science Data Platform. 
+
+The second layer describes Digital Research Products (DRPs). DRPs connect research outputs with the context in which they were created or used. The current model includes datasets, projects, publications, software repositories and workflows. Some metadata is shared by all DRP types, while other fields depend on the object being described. A workflow, for example, needs different information from a dataset or a software repository.
+
+The DRP layer also describes relations between these research objects. A
+dataset can be connected to the project in which it was produced, the software used to analyse it, a publication, or a workflow. These relations provide part of the research context that would otherwise be spread over several independent records or catalogues.
+
+The third layer contains metadata specific to individual PUNCH communities or data providers. This includes concepts that are needed for scientific use in a particular field but do not make sense as requirements for all other communities. Examples are observation metadata in astrophysics, experiment-specific information in high-energy physics, lattice-QCD metadata, or detailed experimental conditions in nuclear physics.
+
+Mappings connect the three layers. If a discipline-specific field has a corresponding concept at the DRP or common level, it can be mapped upwards. Other information remains at the discipline-specific level. In this way, existing community metadata models can still be used while a smaller common representation remains available to SDP services.
+
 \section{Discussion}
 
-\section{Conclusion}
+One difficulty in defining metadata across several research communities is
+deciding how much information should be common. A very small common schema is
+easy to use for discovery, but it does not contain enough information for many
+discipline-specific tasks. Putting all metadata from all communities into one
+schema would create the opposite problem: most fields would only be relevant
+to a small number of providers.
+
+The layered model was chosen as a compromise between these two cases. The
+common layer contains metadata that can be understood across PUNCH4NFDI. The DRP layer adds information about the research objects and their relations. More specialised scientific metadata stays in the community schemas.
+
+The mappings between the layers are therefore not expected to reproduce every detail of the source record. Some information has no useful equivalent at the common level. In these cases, the original provider metadata remains the more complete description. The mapping mainly defines what should be exposed to the SDP and keeps the connection to the source metadata.
+
+% \textcolor{red}{ToDo: possibly add on provenance metadata and `fixity` of the digital resource (better support for dynamic DRPs).}
+
+\section{Conclusion and Future Plans}
+
+We presented a three-layer architecture comprising a common metadata core, a DRP layer and community-specific metadata standards, and illustrated it using selected PUNCH4NFDI use cases. We also discussed the role and limitations of mappings between the layers and the trade-off between cross-community consistency and discipline-specific expressiveness.
+
+Future work will focus on further refining the metadata model, including the introduction of richer provenance metadata and better support for dynamic digital resources such as workflows and software. Versioning mechanisms for the metadata framework, together with validation tools and a harvesting API, will be introduced to support DRP discovery and publication. Expanding the coverage of structured, quality-assured metadata across the consortium’s digital resources aims to improve their machine actionability and facilitate the integration of AI-assisted functionality into PUNCH4NFDI services.
 
 \section{Acknowledgments}
+The authors thank the PUNCH4NFDI Science Data Platform team for fruitful conversations and collaboration. 
+This work is supported by the DFG fund "NFDI 39/1" for the PUNCH4NFDI consortium.
 
+\section{AI Disclaimer}
 
+V.T. acknowledges the use of the Google Chrome extension AI Grammar Checker LanguageTool (version 11.4.0) for spelling and grammar checking and OpenAI’s ChatGPT (GPT-5, accessed 25 September 2026) for language editing and feedback on the structure of the manuscript. All scientific content, analysis and conclusions are the authors' own.
 
 \FloatBarrier
 \bibliography{refs} % Replace "your_bib_file" with the actual name of your .bib file
